@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BiteWise</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <h1>BiteWise</h1>
+  <p class="subtitle">Make food decisions without overthinking</p>
+
+  <!-- MODE TOGGLE -->
+  <div class="mode-toggle">
+    <button id="compareBtn" class="active" onclick="setMode('compare')">Compare</button>
+    <button id="singleBtn" onclick="setMode('single')">One Product</button>
+    <button id="ingredientBtn" onclick="setMode('ingredient')">Ingredient</button>
+  </div>
+
+  <!-- COMPARE MODE -->
+  <div id="compareMode" class="mode">
+    <h2>Compare two products</h2>
+
+    <div class="input-grid">
+      <div class="input-card">
+        <h3>Product A</h3>
+        <textarea id="compareA">whole wheat flour, sugar, vegetable oil, emulsifier E471, salt</textarea>
+      </div>
+
+      <div class="input-card">
+        <h3>Product B</h3>
+        <textarea id="compareB">whole wheat flour, sugar, sunflower oil, salt</textarea>
+      </div>
+    </div>
+
+    <button class="action" onclick="runCompare()">Help me choose</button>
+  </div>
+
+  <!-- SINGLE PRODUCT MODE -->
+  <div id="singleMode" class="mode hidden">
+    <h2>Analyze one product</h2>
+
+    <div class="input-card">
+      <h3>Ingredients</h3>
+      <textarea id="singleProduct">whole wheat flour, sugar, vegetable oil, emulsifier E471, salt</textarea>
+    </div>
+
+    <button class="action" onclick="runSingle()">Should I worry?</button>
+  </div>
+
+  <!-- INGREDIENT MODE -->
+  <div id="ingredientMode" class="mode hidden">
+    <h2>Understand an ingredient</h2>
+
+    <div class="input-card">
+      <h3>Ingredient</h3>
+      <input id="ingredientInput" value="E471" />
+    </div>
+
+    <button class="action" onclick="runIngredient()">Explain this</button>
+  </div>
+
+  <!-- SPINNER -->
+  <div id="spinner" class="spinner hidden"></div>
+
+  <!-- RESULT -->
+  <div id="result" class="result hidden"></div>
+
+  <!-- FOLLOW-UP CHIPS -->
+  <div id="followups" class="followups hidden">
+    <button onclick="runFollowup('WHY')">Why?</button>
+    <button onclick="runFollowup('DAILY')">Daily use?</button>
+    <button onclick="runFollowup('SAFE')">Safer default?</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
